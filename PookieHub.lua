@@ -90504,19 +90504,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1].TweenSpeed = _C[7][1]
         _C[51][1] = _R[49]
         _C[5][1] = _C[51][1].AddTab
-        _C[50][1] = _C[5][1](_C[51][1], { Name = "Discord", Icon = "ⓘ" })
-        _R[6] = _C[50][1]
-        _C[5][1] = _R[6].AddParagraph
-        _C[5][1](_R[6], {
-            Title = "Kasumi | Community",
-            Text = "Join our discord community to receive information about the next update",
-        })
-        _R[6] = _C[50][1]
-        _C[5][1] = _R[6].Button
-        _C[7][1] = { Name = "Copy Link Discord" }
-        _C[10][1] = Helper_https_discord_gg_kasumi_16606(_R[49], _R[227])
-        _C[7][1].Callback = _C[10][1]
-        _C[5][1](_R[6], _C[7][1])
+        _C[50][1] = _C[5][1](_C[51][1], { Name = "Status", Icon = "ⓘ" })
         _C[50][1]:Section("Checking Farm")
         _C[52][1] = _C[50][1]
         _C[5][1] = _C[52][1].AddParagraph
@@ -115387,6 +115375,20 @@ CreateWindow = function(__up)
             Parent = r42,
         })
         __up[6][1](r44, 12)
+        ;(function(window)
+            local background = Instance.new("ImageLabel")
+            background.Name = "PookieBackground"
+            background.Size = UDim2.fromScale(1, 1)
+            background.BackgroundTransparency = 1
+            background.Image = getgenv().PookieLogo
+            background.ScaleType = Enum.ScaleType.Crop
+            background.ImageTransparency = 0.6
+            background.ZIndex = 0
+            background.Parent = window
+            local corner = Instance.new("UICorner")
+            corner.CornerRadius = UDim.new(0, 12)
+            corner.Parent = background
+        end)(r44)
         local r45 = __up[7][1](r44, __up[5][1].Stroke, 0.15, 1)
         r7 = { Name = "Body", AnchorPoint = Vector2.new(0.5, 0.5) }
         r1 = bit32.bxor(r1, 2684358402)
