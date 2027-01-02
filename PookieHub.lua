@@ -74235,7 +74235,7 @@ Deliver_2 = function(up1)
                 r38 = r10
                 r39 = r4.OPEN_ATTRIBUTE
                 r37 = r38:GetAttribute(r39)
-                _pc2 = r37 ~= r2[40] and 19800354 or 19800330
+                _pc2 = r37 ~= true and 19800354 or 19800330
             elseif _pc2 == 19800641 then
                 r5 = __imul32(2025026350, r1)
                 r10 = up1.Christmas.Mouth
