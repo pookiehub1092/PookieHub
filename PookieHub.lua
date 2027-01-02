@@ -1903,14 +1903,14 @@ end
 
 Build_GetInventoryByType = function(arg1)
     GetInventory()
-    local pookieInventoryCache = getgenv().PookieInventoryCache
-    if type(pookieInventoryCache) ~= "table" or type(pookieInventoryCache.ByType) ~= "table" then
+    local kasumiInventoryCache = getgenv().KasumiInventoryCache
+    if type(kasumiInventoryCache) ~= "table" or type(kasumiInventoryCache.ByType) ~= "table" then
         return {}
     end
 
-    pookieInventoryCache = pookieInventoryCache.ByType[arg1]
-    if pookieInventoryCache then
-        return pookieInventoryCache
+    kasumiInventoryCache = kasumiInventoryCache.ByType[arg1]
+    if kasumiInventoryCache then
+        return kasumiInventoryCache
     end
 
     return {}
@@ -3154,7 +3154,7 @@ Helper_H_Th_ng_Draco_1209 = function(up1, up2, up3)
             up2:Notify({
                 Title = "Hệ Thống Draco",
                 Text = up3("Đang up Draco, lưu ý KHÔNG tắt chức năng up tộc Rồng!"),
-                Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
+                Image = "rbxassetid://120746549341870",
                 Duration = 5,
             })
             return
@@ -5600,7 +5600,7 @@ Loader_SoulGuitar_1693 = function(up1, cell2, cell3, cell4)
                                                 r6(cell2[1], {
                                                     Title = "THÀNH CÔNG",
                                                     Text = cell3[1]("Chúc Mừng! Bạn Đã Sở Hữu Soul Guitar."),
-                                                    Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
+                                                    Image = "rbxassetid://120746549341870",
                                                     Duration = 5,
                                                 })
                                             else
@@ -5608,7 +5608,7 @@ Loader_SoulGuitar_1693 = function(up1, cell2, cell3, cell4)
                                                 r6 = {
                                                     Title = "THẤT BẠI",
                                                     Text = cell3[1]("Chưa Đủ Nguyên Liệu (Bones, Ecto, Dark Frag, Frags)!"),
-                                                    Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
+                                                    Image = "rbxassetid://120746549341870",
                                                     Duration = 7,
                                                 }
                                                 r4(cell2[1], r6)
@@ -7684,7 +7684,7 @@ Crypto_Tween_Speed_2401 = function(cell1, up2, cell3, up4, up5)
                 r2 = getgenv()
                 r4 = pcall
                 u7 = 351990999
-                r6 = r2.PookieInventoryModules
+                r6 = r2.KasumiInventoryModules
                 r5 = EnvCheck_LoadItem_15827(r6, _C16, r11)
                 if not _C16[1] then
                     return 200
@@ -7822,7 +7822,7 @@ end
 fn_2409 = function(up1, cell2)
     return function(arg1, arg2)
         up1.Run(function()
-            arg1.Instance:SetAttribute("PookieParagraphText", arg2)
+            arg1.Instance:SetAttribute("KasumiParagraphText", arg2)
             arg1:Set(cell2[1].fn15(arg2))
         end)
     end
@@ -10070,7 +10070,7 @@ Helper_Humanoid_15064 = function(u)
     return F and F.Health>0
 end
 
-Crypto_Pookie_Hub_M1_s_ng_kh_ng_15285 = function(up1, cell2, up3)
+Crypto_Kasumi_Hub_M1_s_ng_kh_ng_15285 = function(up1, cell2, up3)
     return function()
         local r3, r4, r5
         local r7 = up1.GetValidator2
@@ -10464,7 +10464,7 @@ Crypto_Modules_2681 = function(cell1, cell2, cell3, cell4, cell5)
         end
 
         _C31[1] = 271109228
-        local r33 = Crypto_Pookie_Hub_M1_s_ng_kh_ng_15285(r20, _C31, validator2)
+        local r33 = Crypto_Kasumi_Hub_M1_s_ng_kh_ng_15285(r20, _C31, validator2)
         _C31[1] = 4706155
         local r34 = Loader_Dragonstorm_10857(r20, r30, cell3, r10, r33, r21)
         local r35 = function(u)
@@ -10789,12 +10789,12 @@ Loader_Fn_2770 = function()
     end
 end
 
-EnvCheck_pookie_hop_data_lair_hop_2780 = function(arg1)
+EnvCheck_kasumi_hop_data_lair_hop_2780 = function(arg1)
     local env
     if not arg1 and _G.AutoLairHop then
         env = getgenv()
-        env.PookieLairStop = nil
-        pcall(delfile, "pookie_hop_data/lair_hop.json")
+        env.KasumiLairStop = nil
+        pcall(delfile, "kasumi_hop_data/lair_hop.json")
     end
 
     local r998 = _G
@@ -15276,10 +15276,10 @@ fn101 = function(arg1, arg2, arg3)
     return true
 end
 
-Http_pookie_hop_data_1070 = function(cell1, up2, arg1, up4)
+Http_kasumi_hop_data_1070 = function(cell1, up2, arg1, up4)
     return function()
-        if not isfolder("pookie_hop_data") then
-            makefolder("pookie_hop_data")
+        if not isfolder("kasumi_hop_data") then
+            makefolder("kasumi_hop_data")
         end
 
         local r3 = up2
@@ -15316,7 +15316,7 @@ FindEvent = function(cell1, cell2, cell3, up4)
             r11 = r3 + 1800
         end
 
-        local r4 = Http_pookie_hop_data_1070(cell1, r38, arg1, r11)
+        local r4 = Http_kasumi_hop_data_1070(cell1, r38, arg1, r11)
         u12 = bit32.bxor(363267000, 161135089)
         pcall(r4)
         u9 = bit32.bxor(u9, 222061262)
@@ -20533,7 +20533,7 @@ Crypto_Fn_4498 = function(cell1, cell2, cell3, cell4)
         local u8
         u4 = nil
         _C5[1] = false
-        ;((getgenv().PookieRawNotice).Event):Connect(function(arg1)
+        ;((getgenv().KasumiRawNotice).Event):Connect(function(arg1)
             local r28
             if _G.FarmBlazeEM then
                 r28 = arg1
@@ -21738,7 +21738,7 @@ ShouldFarmRainbow = function()
         return not r5
     end
 
-    return type(getgenv().PookieInventoryCache) == "table"
+    return type(getgenv().KasumiInventoryCache) == "table"
 end
 
 fn16 = function(up1, up2)
@@ -21778,7 +21778,7 @@ end
 Http_HttpService_12561 = function()
     local HttpService = game:GetService("HttpService")
     local r3 = HttpService.JSONEncode
-    writefile("pookie_hop_data/lair_hop.json", r3(HttpService, { at = os.time(), count = 0 }))
+    writefile("kasumi_hop_data/lair_hop.json", r3(HttpService, { at = os.time(), count = 0 }))
 end
 
 Loop = function(cell1, cell2, up3, up4)
@@ -21906,7 +21906,7 @@ Loop = function(cell1, cell2, up3, up4)
                                     if 4 < r2 - u3 then
                                         r2 = getgenv()
                                         u3 = game.JobId
-                                        if r2.PookieLairStop ~= u3 then
+                                        if r2.KasumiLairStop ~= u3 then
                                             u3 = cell2[1].HopHold
                                             r2 = u3()
                                         else
@@ -23558,8 +23558,8 @@ Build_LowCpu = function(up1)
                 n.Transparency = 1
             end
         end}
-        if getgenv().PookieLowCpuConnection then
-            getgenv().PookieLowCpuConnection:Disconnect()
+        if getgenv().KasumiLowCpuConnection then
+            getgenv().KasumiLowCpuConnection:Disconnect()
         end
 
         local n, H, m, P, M, p = {}, 1, 0, {}, 1, 0
@@ -23574,7 +23574,7 @@ Build_LowCpu = function(up1)
             end
         end)
 
-        getgenv().PookieLowCpuConnection=U
+        getgenv().KasumiLowCpuConnection=U
         task.spawn(function()
             local N, a = up1.Rest(), {replicated, workspace}
             while U.Connected do
@@ -24307,7 +24307,7 @@ EnvCheck_Fn_8302 = function(cell1, arg1, cell3, cell4)
                     cell3[1]:Notify({
                         Title = "Redeem Hoàn Tất!",
                         Text = cell4[1]("Đã thử nhập toàn bộ code trong danh sách."),
-                        Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
+                        Image = "rbxassetid://120746549341870",
                         Duration = 5,
                     })
                 end)
@@ -24328,7 +24328,7 @@ Loader_Fn_5449 = function(cell1, cell2, cell3)
             cell1[1]:Notify({
                 Title = "Bắt Đầu Nhập Code",
                 Text = cell2[1]("Vui lòng không tắt Hub. Đang cày code..."),
-                Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
+                Image = "rbxassetid://120746549341870",
                 Duration = 3,
             })
         end)
@@ -25449,7 +25449,7 @@ run_9 = function(up1, cell2)
                                     r3 = getrawmetatable(game)
                                     r4 = r3.__namecall
                                     setreadonly(r3, false)
-                                    r6 = getgenv().PookieOriginalNamecall
+                                    r6 = getgenv().KasumiOriginalNamecall
                                     r3.__namecall = r6
                                     setreadonly(r3, true)
                                     r5 = 4294852578
@@ -25468,7 +25468,7 @@ run_9 = function(up1, cell2)
                                 u9 = bit32.bxor(r2, 459082837)
                                 u9 = bit32.bxor(u9, bit32.bxor(r2, 52795048))
                                 pcall(fn_6057(camera, r18, r17))
-                                if r3 and r3.__namecall == getgenv().PookieOriginalNamecall then
+                                if r3 and r3.__namecall == getgenv().KasumiOriginalNamecall then
                                     r7 = setreadonly
                                     r7(r3, false)
                                     r3.__namecall = r4
@@ -27255,7 +27255,7 @@ run_10 = function(up1)
     end
 end
 
-Loader_Pookie_Hub_kh_ng_b_m_c_p_6239 = function(up1, up2)
+Loader_Kasumi_Hub_kh_ng_b_m_c_p_6239 = function(up1, up2)
     return function()
         local r2, result, r4, r5, r6, r8, _pcall, r12
         local r14 = {}
@@ -28565,7 +28565,7 @@ ScanServer = function(up1)
             return false
         end
 
-        if not up1.NextServer("pookie_hop_data/visited.json", arg1) then
+        if not up1.NextServer("kasumi_hop_data/visited.json", arg1) then
             return false
         end
 
@@ -28584,7 +28584,7 @@ AntiDebug_FishSlapMinigame_6377 = function(up1)
             if _G.Auto_Slap_Dodge and c and c.Enabled and not F.SavedNamecall then
                 F.SavedNamecall=H.__namecall
                 setreadonly(H, false)
-                H.__namecall=getgenv().PookieOriginalNamecall
+                H.__namecall=getgenv().KasumiOriginalNamecall
                 setreadonly(H, true)
             else
                 local m, P = F.SavedNamecall
@@ -28596,7 +28596,7 @@ AntiDebug_FishSlapMinigame_6377 = function(up1)
                 end
 
                 if P then
-                    if H.__namecall == getgenv().PookieOriginalNamecall then
+                    if H.__namecall == getgenv().KasumiOriginalNamecall then
                         setreadonly(H, false)
                         H.__namecall=F.SavedNamecall
                         setreadonly(H, true)
@@ -34084,7 +34084,7 @@ EnvCheck_JumpPower_6674 = function(up1, up2)
     end
 end
 
-Http_Pookie_Hub_6707 = function(cell1)
+Http_Kasumi_Hub_6707 = function(cell1)
     return function(arg1, arg2, arg3)
         local u11
         local r2, r4, r13, r15, r17
@@ -34663,18 +34663,18 @@ Helper_Relic_6791 = function(up1, up2)
 end
 
 Build_GetIn = function(arg1)
-    local pookieInventoryCache
+    local kasumiInventoryCache
     if GetBP(arg1) then
         return true
     end
 
     GetInventory()
-    pookieInventoryCache = getgenv().PookieInventoryCache
-    if type(pookieInventoryCache) ~= "table" or type(pookieInventoryCache.ByName) ~= "table" then
+    kasumiInventoryCache = getgenv().KasumiInventoryCache
+    if type(kasumiInventoryCache) ~= "table" or type(kasumiInventoryCache.ByName) ~= "table" then
         return false
     end
 
-    arg1 = pookieInventoryCache.ByName[arg1] ~= nil
+    arg1 = kasumiInventoryCache.ByName[arg1] ~= nil
     if arg1 then
         return arg1
     end
@@ -34969,8 +34969,8 @@ end
 
 Http_HttpService_6850 = function(up1, up2, up3)
     return function()
-        local decoded = "local h=game:GetService(%q);local p=game:GetService(%q).LocalPlayer;local j=%q;if makefolder and isfolder then if not isfolder(%q) then makefolder(%q) end;if not isfolder(%q) then makefolder(%q) end end;if writefile then writefile(%q..p.Name..%q,j) end;getgenv().PookieConfig=h:JSONDecode(j)"
-        setclipboard(decoded:format("HttpService", "Players", up1:JSONEncode(getgenv().Flags), "PookieHub", "PookieHub", "PookieHub/save2", "PookieHub/save2", "PookieHub/save2/(", ").json"))
+        local decoded = "local h=game:GetService(%q);local p=game:GetService(%q).LocalPlayer;local j=%q;if makefolder and isfolder then if not isfolder(%q) then makefolder(%q) end;if not isfolder(%q) then makefolder(%q) end end;if writefile then writefile(%q..p.Name..%q,j) end;getgenv().KasumiConfig=h:JSONDecode(j)"
+        setclipboard(decoded:format("HttpService", "Players", up1:JSONEncode(getgenv().Flags), "KasumiHub", "KasumiHub", "KasumiHub/save2", "KasumiHub/save2", "KasumiHub/save2/(", ").json"))
         up2:Notify({
             Title = "Thành Công",
             Text = up3("Đã copy config. Dán vào executor trước khi chạy Pookie Hub."),
@@ -37721,10 +37721,10 @@ fn118 = function(up1)
     end
 end
 
-Http_pookie_hop_data_1383 = function(arg1, up2, up3)
+Http_kasumi_hop_data_1383 = function(arg1, up2, up3)
     return function()
-        if not isfolder("pookie_hop_data") then
-            makefolder("pookie_hop_data")
+        if not isfolder("kasumi_hop_data") then
+            makefolder("kasumi_hop_data")
         end
 
         writefile(arg1, up2:JSONEncode(up3))
@@ -37902,7 +37902,7 @@ NextServer = function(arg1, arg2)
         break
     end
 
-    u6 = Http_pookie_hop_data_1383(arg1, r14, r2)
+    u6 = Http_kasumi_hop_data_1383(arg1, r14, r2)
     pcall(u6)
     return r10, #r8
 end
@@ -41866,10 +41866,10 @@ fn_8824 = function(up1)
     end
 end
 
-Helper_PookieParagraphText_8830 = function(up1)
+Helper_KasumiParagraphText_8830 = function(up1)
     return function(arg1)
         local r1 = arg1.Instance
-        if r1:GetAttribute("PookieParagraphText") ~= "Đã có Cursed Dual Katana." then
+        if r1:GetAttribute("KasumiParagraphText") ~= "Đã có Cursed Dual Katana." then
             r1 = (_G.AutoCDKFully or _G.AutoYamaCDK or _G.AutoTushitaCDK) and "Đang kiểm tra quest..." or "Đã tắt cả ba chế độ CDK."
             up1(arg1, r1)
         end
@@ -42002,7 +42002,7 @@ EnvCheck_Draco_8922 = function(up1, up2, up3)
                     if GetIn("Rainbow Saviour") then
                         r2 = 12
                     else
-                        r6 = getgenv().PookieInventoryCache
+                        r6 = getgenv().KasumiInventoryCache
                         if type(r6) ~= "table" then
                             r2 = 12
                         else
@@ -44653,24 +44653,24 @@ Body_2 = function()
 end
 
 FruitStock = function(arg1)
-    local pookieInventoryCache = getgenv().PookieInventoryCache
+    local kasumiInventoryCache = getgenv().KasumiInventoryCache
     local r3
-    if type(pookieInventoryCache) ~= "table" then
+    if type(kasumiInventoryCache) ~= "table" then
         return 0
     end
 
-    if type(pookieInventoryCache.ByName) ~= "table" then
+    if type(kasumiInventoryCache.ByName) ~= "table" then
         return 0
     end
 
-    r3 = pookieInventoryCache.ByName[arg1]
+    r3 = kasumiInventoryCache.ByName[arg1]
     if not r3 then
         return 0
     end
 
-    pookieInventoryCache = tonumber(r3.Count)
-    if pookieInventoryCache then
-        return pookieInventoryCache
+    kasumiInventoryCache = tonumber(r3.Count)
+    if kasumiInventoryCache then
+        return kasumiInventoryCache
     end
 
     return 0
@@ -46111,7 +46111,7 @@ Crypto_CollectionService_10945 = function(cell1, cell2, cell3, cell4)
                     r2 = { Title = "Pookie Hub" }
                     r7 = cell4[1]("Đang hop server tìm berry")
                     r2.Text = r7
-                    r2.Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420"
+                    r2.Image = "rbxassetid://120746549341870"
                     r2.Duration = 5
                     r4(r5, r2)
                     r2 = task.wait
@@ -47389,7 +47389,7 @@ fn10 = function()
         return nil
     end
 
-    u=getgenv().PookieInventoryCache
+    u=getgenv().KasumiInventoryCache
     local F = type(u) == "table" and type(u.ByName) == "table" and u.ByName["Shadow Sovereign"]
     u = if type(F) == "table" then F.Type == "Title" or false else false
     local F, n = getgenv(), {Value = u}
@@ -47634,10 +47634,10 @@ Loader_Saber_9945 = function(up1, up2)
     end
 end
 
-EnvCheck_PookieHub_save2_10006 = function(up1, up2)
+EnvCheck_KasumiHub_save2_10006 = function(up1, up2)
     return function()
         local r3 = game
-        local r2 = "PookieHub/save2" .. "/" .. r3:GetService("Players").LocalPlayer.Name .. ".json"
+        local r2 = "KasumiHub/save2" .. "/" .. r3:GetService("Players").LocalPlayer.Name .. ".json"
         if isfile and isfile(r2) then
             delfile(r2)
         end
@@ -51159,16 +51159,16 @@ AntiDebug_HttpService_10497 = function(cell1, cell2)
         if not arg1 then
             r2 = getgenv()
             local _pc2
-            _pc2 = r2.PookieMenuHopOpening and 8700523 or 8700511
+            _pc2 = r2.KasumiMenuHopOpening and 8700523 or 8700511
             while _pc2 do
                 if _pc2 == 8700523 then
-                    r2 = tick() - getgenv().PookieMenuHopOpening < 5
+                    r2 = tick() - getgenv().KasumiMenuHopOpening < 5
                     r4 = 2588158665
                     _pc2 = r2 and 8700536 or 8700511
                 elseif _pc2 == 8700511 then
                     r2 = getgenv()
                     r5 = tick()
-                    r2.PookieMenuHopOpening = r5
+                    r2.KasumiMenuHopOpening = r5
                     r1 = bit32.bxor(bit32.bxor(r1, 310622358), 310622358)
                     break
                 elseif _pc2 == 8700536 then
@@ -51459,7 +51459,7 @@ AntiDebug_HttpService_10497 = function(cell1, cell2)
             r6 = getrawmetatable(game)
             r7 = r6.__namecall
             setreadonly(r6, false)
-            r3 = getgenv().PookieOriginalNamecall
+            r3 = getgenv().KasumiOriginalNamecall
             r6.__namecall = r3
             r4 = pcall
             _C13[1] = 481666337
@@ -51476,13 +51476,13 @@ AntiDebug_HttpService_10497 = function(cell1, cell2)
             r4 = setreadonly
             r4(r6, true)
             if r2 and r3 then
-                if not isfolder("pookie_hop_data") then
-                    makefolder("pookie_hop_data")
+                if not isfolder("kasumi_hop_data") then
+                    makefolder("kasumi_hop_data")
                 end
 
                 r21 = game
                 r20 = r21:GetService("Players")
-                r2 = "pookie_hop_data" .. "\\" .. r20.LocalPlayer.Name
+                r2 = "kasumi_hop_data" .. "\\" .. r20.LocalPlayer.Name
                 if isfolder(r2) then
                     r34 = r2
                 else
@@ -55381,7 +55381,7 @@ Cells = function(up1)
 end
 
 EnvCheck_Fn_10876 = function(arg1)
-    return (getgenv().PookieInventoryModules.Config.match)(arg1.ItemId):unwrap().Quality
+    return (getgenv().KasumiInventoryModules.Config.match)(arg1.ItemId):unwrap().Quality
 end
 
 Dodge_2 = function(up1)
@@ -58483,7 +58483,7 @@ Crypto_d_studs_8463 = function(cell1, arg22)
                 _pc = r2 and 19800056 or 19800014
             elseif _pc == 19800014 then
                 billboardGui = Instance.new("BillboardGui")
-                billboardGui.Name = "POOKIE_" .. arg1
+                billboardGui.Name = "KASUMI_" .. arg1
                 billboardGui.Adornee = arg2
                 billboardGui.AlwaysOnTop = true
                 r4 = 1
@@ -58657,7 +58657,7 @@ Helper_Part_6880 = function(up1, up2, up3, cell4)
                 _pc = 22900017
             elseif _pc == 13200223 then
                 r38 = Instance.new("Part")
-                r38.Name = "POOKIE_Npc_" .. arg2
+                r38.Name = "KASUMI_Npc_" .. arg2
                 r5 = 1
                 r7 = 1
                 r38.Size = Vector3.new(r5, 1, r7)
@@ -62989,9 +62989,9 @@ Helper_WaterBase_8638 = function(u, F)
     return true
 end
 
-Http_PookieHub_boatways_json_13932 = function(up1)
+Http_KasumiHub_boatways_json_13932 = function(up1)
     return function()
-        writefile("PookieHub/boatways.json", game:GetService("HttpService"):JSONEncode(up1))
+        writefile("KasumiHub/boatways.json", game:GetService("HttpService"):JSONEncode(up1))
     end
 end
 
@@ -63072,7 +63072,7 @@ Loader_Fn_9404 = function(up1)
         end
 
         arg1 = pcall
-        r5 = Http_PookieHub_boatways_json_13932(r4)
+        r5 = Http_KasumiHub_boatways_json_13932(r4)
         arg1(r5)
     end
 end
@@ -63632,11 +63632,11 @@ Loader_Fn_13722 = function(cell1, cell2)
             local _tfor_fn, _tfor_st, _tfor_var = {}, {}, {}
             local r3, r4, r5, r7, _ipairs
             local r2
-            if isfile("PookieHub/boatways.json") then
+            if isfile("KasumiHub/boatways.json") then
                 _ipairs = ipairs
                 r4 = game:GetService("HttpService")
                 r2 = r4.JSONDecode
-                r5 = table.pack(readfile("PookieHub/boatways.json"))
+                r5 = table.pack(readfile("KasumiHub/boatways.json"))
                 r2, r3, r4 = _ipairs(r2(r4, table.unpack(r5, 1, r5.n)))
                 _tfor_fn[1], _tfor_st[1], _tfor_var[1] = __tfor_prep(r2, r3, r4)
                 local _pc2 = 22900002
@@ -65658,14 +65658,14 @@ end
 
 Build_GetM = function(arg1)
     GetInventory()
-    local pookieInventoryCache = getgenv().PookieInventoryCache
-    if type(pookieInventoryCache) ~= "table" or type(pookieInventoryCache.Materials) ~= "table" then
+    local kasumiInventoryCache = getgenv().KasumiInventoryCache
+    if type(kasumiInventoryCache) ~= "table" or type(kasumiInventoryCache.Materials) ~= "table" then
         return 0
     end
 
-    pookieInventoryCache = tonumber(pookieInventoryCache.Materials[arg1])
-    if pookieInventoryCache then
-        return pookieInventoryCache
+    kasumiInventoryCache = tonumber(kasumiInventoryCache.Materials[arg1])
+    if kasumiInventoryCache then
+        return kasumiInventoryCache
     end
 
     return 0
@@ -66347,7 +66347,7 @@ Crypto_ReplicatedStorage_12141 = function(up1, cell2)
         local u24
         local _C26 = { nil }
         local r5, r6, r7, r12, r27
-        local r4 = up1.PookieInventoryModules
+        local r4 = up1.KasumiInventoryModules
         local r3
         if type(r4) ~= "table" then
             r5 = game:GetService("ReplicatedStorage")
@@ -66356,7 +66356,7 @@ Crypto_ReplicatedStorage_12141 = function(up1, cell2)
             r4.Config = require(r7)
             r5 = require(r5.ItemReplicationService.KEYS)
             r4.Keys = r5
-            up1.PookieInventoryModules = r4
+            up1.KasumiInventoryModules = r4
         end
 
         local r14 = r4.Service
@@ -66369,9 +66369,9 @@ Crypto_ReplicatedStorage_12141 = function(up1, cell2)
         local r19 = {}
         local r20 = {}
         local r22 = {}
-        r3 = up1.PookieItemMetaCache
+        r3 = up1.KasumiItemMetaCache
         local r23 = r3 or {}
-        up1.PookieItemMetaCache = r23
+        up1.KasumiItemMetaCache = r23
         u24 = 432860796
         r3 = function(arg1, arg2, arg3)
             local r16
@@ -66526,7 +66526,7 @@ Build_GetInventory = function(arg1)
     local r2
     local r1 = getgenv
     local r7 = r1()
-    local r9 = r7.PookieInventoryCache
+    local r9 = r7.KasumiInventoryCache
     if not arg1 and type(r9) == "table" then
         r2 = r9.Items
         if type(r2) == "table" then
@@ -66556,7 +66556,7 @@ Build_GetInventory = function(arg1)
     _C10[1] = bit32.bxor(_C10[1], 1382571450 - 1021462760)
     r1, r2 = _pcall(r6)
     if r1 and type(r2) == "table" then
-        r7.PookieInventoryCache = r2
+        r7.KasumiInventoryCache = r2
         return r2.Items
     end
 
@@ -68258,9 +68258,9 @@ fn18 = function(up1, up2, up3)
                 _pc = r3.Name ~= "ParagraphBody" and 13200034 or 13200010
             elseif _pc == 13200010 then
                 r10 = r3.Parent
-                r9 = r10:GetAttribute("PookieParagraphText") or r3.Text
+                r9 = r10:GetAttribute("KasumiParagraphText") or r3.Text
                 r7 = r3.Parent
-                r7:SetAttribute("PookieParagraphText", r9)
+                r7:SetAttribute("KasumiParagraphText", r9)
                 r6 = up2.fn15
                 r15 = r6(r9)
                 _pc = 13200020
@@ -68278,10 +68278,10 @@ fn18 = function(up1, up2, up3)
                 _pc = r3.Name ~= "Description" and 13200008 or 13200062
             elseif _pc == 13200062 then
                 r10 = r3
-                r9 = r10:GetAttribute("PookieDescription") or r3.Text
+                r9 = r10:GetAttribute("KasumiDescription") or r3.Text
                 r7 = r3
                 r6 = r7.SetAttribute
-                r6(r7, "PookieDescription", r9)
+                r6(r7, "KasumiDescription", r9)
                 r15 = up3(r9)
                 _pc = 13200020
             else
@@ -70238,7 +70238,7 @@ Crypto_Humanoid_11261 = function(__up)
                         r5 = 0.2
                         task.wait(r5)
                         _C15[1] = ""
-                        r12 = getgenv().PookieRawNotice.Event
+                        r12 = getgenv().KasumiRawNotice.Event
                         r11 = r12.Connect
                         r13 = function(arg1)
                             local r3 = string.lower(arg1)
@@ -74720,7 +74720,7 @@ Crypto_HumanoidRootPart_3620 = function(cell1, up2, cell3, cell4)
                                             r10 = { Title = "Auto Dojo" }
                                             r12 = cell4[1]("Bắt đầu farm nhiệm vụ đai: " .. r9)
                                             r10.Text = r12
-                                            r10.Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420"
+                                            r10.Image = "rbxassetid://120746549341870"
                                             r10.Duration = 5
                                             r7(r8, r10)
                                             r7 = 3838558876 - 397342577
@@ -74733,7 +74733,7 @@ Crypto_HumanoidRootPart_3620 = function(cell1, up2, cell3, cell4)
                                             r7(r8, {
                                                 Title = "Auto Dojo",
                                                 Text = cell4[1]("Đã hoàn thành đai " .. r9 .. "! Đang lấy đai mới..."),
-                                                Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
+                                                Image = "rbxassetid://120746549341870",
                                                 Duration = 5,
                                             })
                                             r11 = replicated.Modules.Net:FindFirstChild("RF/InteractDragonQuest")
@@ -74763,7 +74763,7 @@ Crypto_HumanoidRootPart_3620 = function(cell1, up2, cell3, cell4)
                                             r10 = {
                                                 Title = "Thông Báo Quan Trọng",
                                                 Text = cell4[1]("Đai " .. r9 .. " không hỗ trợ tự động. Anh em tự làm tay nhé!"),
-                                                Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
+                                                Image = "rbxassetid://120746549341870",
                                                 Duration = 10,
                                             }
                                             r7(r8, r10)
@@ -85410,6 +85410,17 @@ fn93 = function(up1)
     end
 end
 
+Helper_https_discord_gg_kasumi_16606 = function(up1, up2)
+    return function()
+        setclipboard("https://discord.gg/kasumi")
+        up1:Notify({
+            Title = "Thành Công",
+            Text = up2("Đã chép link Discord!"),
+            Duration = 3,
+        })
+    end
+end
+
 fn_16611 = function(arg1)
     local r998 = _G
     r998.AutoSaw = arg1
@@ -86740,7 +86751,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _R[185] = {}
         _C[5][1] = getgenv()
         _C[7][1] = game.JobId
-        _C[5][1].PookieHubRunning = _C[7][1]
+        _C[5][1].KasumiHubRunning = _C[7][1]
         while true do
             _C[5][1] = wait
             _C[5][1]()
@@ -86766,7 +86777,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[43][1] = _C[43][1](_C[44][1], "Players")
         _R[185].LocalPlayer = _C[43][1].LocalPlayer
         _C[7][1] = _R[185].LocalPlayer.Name .. ".json"
-        _R[185].v5 = "PookieHub/save2/" .. _C[7][1]
+        _R[185].v5 = "KasumiHub/save2/" .. _C[7][1]
         _C[5][1] = isfile
         _C[10][1] = _R[4]
         if _C[5][1] then
@@ -87003,7 +87014,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         end
         vim2 = _R[48]
         _C[5][1] = task.spawn
-        _C[5][1](Loader_Pookie_Hub_kh_ng_b_m_c_p_6239(_C[7][1], _C[8][1]))
+        _C[5][1](Loader_Kasumi_Hub_kh_ng_b_m_c_p_6239(_C[7][1], _C[8][1]))
         _C[8] = { _C[8][1] }
         _C[5][1] = plr.Team
         TeamSelf = _C[5][1]
@@ -88566,7 +88577,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         BringEnemy = _C[5][1]
         _C[5][1] = Build_Useskills
         Useskills = _C[5][1]
-        _C[5][1] = loadstring("local gg = getrawmetatable(game)\nlocal hookEnvironment = getgenv()\nlocal native = gg.__namecall\nlocal old, isRealExecutor = native, type(identifyexecutor)==\"function\" and tostring(identifyexecutor()):lower()==\"real\"\nif isRealExecutor then old=function(self, ...) return self[getnamecallmethod()](self, ...) end end\nif isRealExecutor or not getgenv().PookieOriginalNamecall then\n    getgenv().PookieOriginalNamecall = old\nend\nlocal function aiming()\n    local aim = hookEnvironment.Mousepos\n    return aim and tostring(aim.X) ~= \"nan\"\n        and (((_G.AutoFarmGeneral or _G.FarmTyrant or _G.AutoFarmNear) and (_G.FarmMastery_G or _G.FarmMastery_Dev)) or\n            _G.FarmBlazeEM or _G.Prehis_Skills or\n            _G.SeaBeast1 or _G.FishBoat or _G.PGB or _G.Leviathan1 or _G.AutoTrialRace or _G.Defeating or\n            _G.Auto_RaceV3 or (_G.AimMethod and _G.AimTarget)) and aim or nil\nend\nlocal function handler(self, ...)\n    if getnamecallmethod() ~= \"FireServer\" then return old(self, ...) end\n    if select(\"#\", ...) == 1 and self.Name == \"RemoteEvent\" then\n        local aim, kind = aiming(), typeof((...))\n        if aim and kind == \"Vector3\" then\n            return old(self, aim.Position)\n        elseif aim and kind == \"CFrame\" then\n            return old(self, aim)\n        end\n    end\n    return old(self, ...)\nend\nlocal function put(value)\n    setreadonly(gg, false)\n    gg.__namecall = value\n    setreadonly(gg, true)\nend\nlocal function aimByMouse()\n    local mouse = require(game:GetService(\"ReplicatedStorage\"):WaitForChild(\"Mouse\", 30))\n    local meta = getmetatable(mouse)\n    local index = hookEnvironment.PookieMouseIndex or meta.__index\n    assert(type(index) == \"function\", \"bad mouse\")\n    local test\n    meta.__index = function(self, key)\n        if key == \"Hit\" then\n            local aim = test or aiming()\n            if aim then return aim end\n        elseif key == \"Target\" and aiming() then\n            -- Hỏi Target thì game ghi luôn Hit thật vào bảng, để nguyên là lần đọc Hit sau đó trượt mục tiêu.\n            local target = index(self, key)\n            rawset(self, \"Hit\", nil)\n            return target\n        end\n        return index(self, key)\n    end\n    test = CFrame.new(1, 2, 3)\n    rawset(mouse, \"Hit\", nil)\n    local hit = mouse.Hit\n    test = nil\n    if hit ~= CFrame.new(1, 2, 3) then\n        meta.__index = index\n        error(\"mouse not aimed\")\n    end\n    hookEnvironment.PookieMouseIndex = index\nend\n-- Chạy ở luồng riêng: require làm luồng gọi nó mất quyền trên điện thoại.\nlocal function apart(run)\n    local done, ok, why\n    task.spawn(function()\n        ok, why = pcall(run)\n        done = true\n    end)\n    while not done do task.wait() end\n    return ok, why\nend\nlocal function canWait()\n    local probe = newproxy(true)\n    getmetatable(probe).__namecall = newcclosure(function() return coroutine.yield(1) end)\n    local thread = coroutine.create(function() return probe:Test() end)\n    local ok1, mid = coroutine.resume(thread)\n    local ok2, last = coroutine.resume(thread, 2)\n    assert(ok1 and mid == 1 and ok2 and last == 2)\n    local woke\n    probe = newproxy(true)\n    getmetatable(probe).__namecall = newcclosure(function() task.wait() return 3 end)\n    task.spawn(function() woke = probe:Test() end)\n    for _ = 1, 30 do\n        if woke then break end\n        task.wait()\n    end\n    assert(woke == 3)\nend\nlocal input = game:GetService(\"UserInputService\")\nif hookEnvironment.PookieLazyHook == nil then\n    hookEnvironment.PookieLazyHook = input.TouchEnabled and not input.KeyboardEnabled\nend\nlocal lazy = hookEnvironment.PookieLazyHook\nif isRealExecutor and not lazy then\n    hookEnvironment.PookieAimBy = \"hook\"\n    return put(handler)\nend\ntask.spawn(function()\n    local yields = apart(canWait)\n    hookEnvironment.PookieHookYields = yields\n    if lazy or not yields then\n        local ok, why = apart(aimByMouse)\n        if ok then\n            hookEnvironment.PookieAimBy = \"mouse\"\n            return\n        end\n        warn(\"[Pookie Hub] ngắm chiêu: \" .. tostring(why))\n    end\n    hookEnvironment.PookieAimBy = \"hook\"\n    local hook = (isRealExecutor or not yields) and handler or newcclosure(handler)\n    local current = native\n    while true do\n        local want = (not lazy or aiming()) and hook or native\n        if want ~= current and gg.__namecall == current then\n            put(want)\n            current = want\n        end\n        if not lazy and current == hook then return end\n        task.wait(0.2)\n    end\nend)\n")
+        _C[5][1] = loadstring("local gg = getrawmetatable(game)\nlocal hookEnvironment = getgenv()\nlocal native = gg.__namecall\nlocal old, isRealExecutor = native, type(identifyexecutor)==\"function\" and tostring(identifyexecutor()):lower()==\"real\"\nif isRealExecutor then old=function(self, ...) return self[getnamecallmethod()](self, ...) end end\nif isRealExecutor or not getgenv().KasumiOriginalNamecall then\n    getgenv().KasumiOriginalNamecall = old\nend\nlocal function aiming()\n    local aim = hookEnvironment.Mousepos\n    return aim and tostring(aim.X) ~= \"nan\"\n        and (((_G.AutoFarmGeneral or _G.FarmTyrant or _G.AutoFarmNear) and (_G.FarmMastery_G or _G.FarmMastery_Dev)) or\n            _G.FarmBlazeEM or _G.Prehis_Skills or\n            _G.SeaBeast1 or _G.FishBoat or _G.PGB or _G.Leviathan1 or _G.AutoTrialRace or _G.Defeating or\n            _G.Auto_RaceV3 or (_G.AimMethod and _G.AimTarget)) and aim or nil\nend\nlocal function handler(self, ...)\n    if getnamecallmethod() ~= \"FireServer\" then return old(self, ...) end\n    if select(\"#\", ...) == 1 and self.Name == \"RemoteEvent\" then\n        local aim, kind = aiming(), typeof((...))\n        if aim and kind == \"Vector3\" then\n            return old(self, aim.Position)\n        elseif aim and kind == \"CFrame\" then\n            return old(self, aim)\n        end\n    end\n    return old(self, ...)\nend\nlocal function put(value)\n    setreadonly(gg, false)\n    gg.__namecall = value\n    setreadonly(gg, true)\nend\nlocal function aimByMouse()\n    local mouse = require(game:GetService(\"ReplicatedStorage\"):WaitForChild(\"Mouse\", 30))\n    local meta = getmetatable(mouse)\n    local index = hookEnvironment.KasumiMouseIndex or meta.__index\n    assert(type(index) == \"function\", \"bad mouse\")\n    local test\n    meta.__index = function(self, key)\n        if key == \"Hit\" then\n            local aim = test or aiming()\n            if aim then return aim end\n        elseif key == \"Target\" and aiming() then\n            -- Hỏi Target thì game ghi luôn Hit thật vào bảng, để nguyên là lần đọc Hit sau đó trượt mục tiêu.\n            local target = index(self, key)\n            rawset(self, \"Hit\", nil)\n            return target\n        end\n        return index(self, key)\n    end\n    test = CFrame.new(1, 2, 3)\n    rawset(mouse, \"Hit\", nil)\n    local hit = mouse.Hit\n    test = nil\n    if hit ~= CFrame.new(1, 2, 3) then\n        meta.__index = index\n        error(\"mouse not aimed\")\n    end\n    hookEnvironment.KasumiMouseIndex = index\nend\n-- Chạy ở luồng riêng: require làm luồng gọi nó mất quyền trên điện thoại.\nlocal function apart(run)\n    local done, ok, why\n    task.spawn(function()\n        ok, why = pcall(run)\n        done = true\n    end)\n    while not done do task.wait() end\n    return ok, why\nend\nlocal function canWait()\n    local probe = newproxy(true)\n    getmetatable(probe).__namecall = newcclosure(function() return coroutine.yield(1) end)\n    local thread = coroutine.create(function() return probe:Test() end)\n    local ok1, mid = coroutine.resume(thread)\n    local ok2, last = coroutine.resume(thread, 2)\n    assert(ok1 and mid == 1 and ok2 and last == 2)\n    local woke\n    probe = newproxy(true)\n    getmetatable(probe).__namecall = newcclosure(function() task.wait() return 3 end)\n    task.spawn(function() woke = probe:Test() end)\n    for _ = 1, 30 do\n        if woke then break end\n        task.wait()\n    end\n    assert(woke == 3)\nend\nlocal input = game:GetService(\"UserInputService\")\nif hookEnvironment.KasumiLazyHook == nil then\n    hookEnvironment.KasumiLazyHook = input.TouchEnabled and not input.KeyboardEnabled\nend\nlocal lazy = hookEnvironment.KasumiLazyHook\nif isRealExecutor and not lazy then\n    hookEnvironment.KasumiAimBy = \"hook\"\n    return put(handler)\nend\ntask.spawn(function()\n    local yields = apart(canWait)\n    hookEnvironment.KasumiHookYields = yields\n    if lazy or not yields then\n        local ok, why = apart(aimByMouse)\n        if ok then\n            hookEnvironment.KasumiAimBy = \"mouse\"\n            return\n        end\n        warn(\"[Pookie Hub] ngắm chiêu: \" .. tostring(why))\n    end\n    hookEnvironment.KasumiAimBy = \"hook\"\n    local hook = (isRealExecutor or not yields) and handler or newcclosure(handler)\n    local current = native\n    while true do\n        local want = (not lazy or aiming()) and hook or native\n        if want ~= current and gg.__namecall == current then\n            put(want)\n            current = want\n        end\n        if not lazy and current == hook then return end\n        task.wait(0.2)\n    end\nend)\n")
         _C[5][1]()
         _C[5][1] = Build_GetConnectionEnemies
         GetConnectionEnemies = _C[5][1]
@@ -88649,7 +88660,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _R[185].BindableEvent = Instance.new("BindableEvent")
         arg1 = bit32.bor(_C[5][1], 0)
         _C[5][1] = getgenv()
-        _C[5][1].PookieRawNotice = _R[185].BindableEvent
+        _C[5][1].KasumiRawNotice = _R[185].BindableEvent
         _C[5][1] = _R[185].v21
         _C[5][1].Display = Display(_R[185])
         _C[198][1] = _R[4]
@@ -90364,13 +90375,13 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         end
 
         _C[7][1] = _C[7][1] .. ".json"
-        _R[47] = "PookieHub/save2" .. "/" .. _C[7][1]
+        _R[47] = "KasumiHub/save2" .. "/" .. _C[7][1]
         _C[5][1] = isfolder
         if _C[5][1] then
-            _C[5][1] = isfolder("PookieHub/save2")
+            _C[5][1] = isfolder("KasumiHub/save2")
             if not _C[5][1] then
                 _C[5][1] = makefolder
-                _C[5][1]("PookieHub/save2")
+                _C[5][1]("KasumiHub/save2")
             end
         end
 
@@ -90402,12 +90413,12 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
             end
         end
 
-        _R[185].PookieConfig = getgenv().PookieConfig
-        _R[6] = _R[185].PookieConfig
+        _R[185].KasumiConfig = getgenv().KasumiConfig
+        _R[6] = _R[185].KasumiConfig
         _C[5][1] = type(_R[6])
         if _C[5][1] == "table" then
             _C[5][1] = pairs
-            _R[14] = _R[185].PookieConfig
+            _R[14] = _R[185].KasumiConfig
             _R[13], _R[14], _R[15] = _C[5][1](_R[14])
             for k, v in __tfor_prep(_R[13], _R[14], _R[15]) do
                 _R[13], _R[14] = k, v
@@ -90417,7 +90428,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
             end
 
             _C[5][1] = getgenv()
-            _C[5][1].PookieConfig = nil
+            _C[5][1].KasumiConfig = nil
             _C[5][1] = writefile
             if _C[5][1] then
                 _C[50][1] = _R[48]
@@ -90483,7 +90494,19 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1].TweenSpeed = _C[7][1]
         _C[51][1] = _R[49]
         _C[5][1] = _C[51][1].AddTab
-        _C[50][1] = _C[5][1](_C[51][1], { Name = "Status", Icon = "ⓘ" })
+        _C[50][1] = _C[5][1](_C[51][1], { Name = "Discord", Icon = "ⓘ" })
+        _R[6] = _C[50][1]
+        _C[5][1] = _R[6].AddParagraph
+        _C[5][1](_R[6], {
+            Title = "Kasumi | Community",
+            Text = "Join our discord community to receive information about the next update",
+        })
+        _R[6] = _C[50][1]
+        _C[5][1] = _R[6].Button
+        _C[7][1] = { Name = "Copy Link Discord" }
+        _C[10][1] = Helper_https_discord_gg_kasumi_16606(_R[49], _R[227])
+        _C[7][1].Callback = _C[10][1]
+        _C[5][1](_R[6], _C[7][1])
         _C[50][1]:Section("Checking Farm")
         _C[52][1] = _C[50][1]
         _C[5][1] = _C[52][1].AddParagraph
@@ -91229,7 +91252,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1] = task.spawn
         _C[5][1](EnvCheck_Waiting_for_the_server_p_2456(_R[190], _R[158], _R[49]))
         _R[6] = {}
-        _C[8][1] = "PookieHub/gacha_" .. plr.UserId .. ".json"
+        _C[8][1] = "KasumiHub/gacha_" .. plr.UserId .. ".json"
         _R[6].File = _C[8][1]
         _C[8][1] = {}
         _R[6].Saved = _C[8][1]
@@ -91975,7 +91998,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1](_C[7][1])
         _R[185].HopHold = HopHold(_R[190])
         _R[185].ScanServer = ScanServer(_R[185])
-        _R[185].FindFile = "pookie_hop_data/find.json"
+        _R[185].FindFile = "kasumi_hop_data/find.json"
         _R[185].StopFind = StopFind(_R[185])
         _R[185].FindEvent = FindEvent({ _R[185] }, { _R[49] }, { _R[227] }, _R[189])
         _C[5][1] = task.spawn
@@ -95113,7 +95136,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1](_C[80][1], _R[185].v274)
         _C[5][1] = Instance.new
         _C[7][1] = _C[5][1]("ScreenGui")
-        _C[7][1].Name = "PookiePvPAimCircle"
+        _C[7][1].Name = "KasumiPvPAimCircle"
         _C[7][1].IgnoreGuiInset = true
         _C[10][1] = false
         _C[7][1].ResetOnSpawn = _C[10][1]
@@ -95909,7 +95932,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
                 _C[5][1] = _C[5][1](game)
                 _C[7][1] = _C[5][1].__namecall
                 _C[10][1] = getgenv()
-                _C[10][1] = _C[10][1].PookieOriginalNamecall
+                _C[10][1] = _C[10][1].KasumiOriginalNamecall
                 if _C[7][1] == _C[10][1] then
                     setreadonly(_C[5][1], false)
                     _C[10][1] = _G.SlapDodgeState.SavedNamecall
@@ -96758,7 +96781,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
             _C[5][1] = _R[92].AddParagraph
             _C[93][1] = { Title = "CDK Status", Text = "Đang kiểm tra..." }
             _C[91][1] = _C[5][1](_R[92], _C[93][1])
-            _C[7][1] = Helper_PookieParagraphText_8830(_R[158])
+            _C[7][1] = Helper_KasumiParagraphText_8830(_R[158])
             _C[10][1] = bit32.bor(256197545 + 4171101936, 0)
             _C[10][1] = bit32.bxor(256197545 + 133320484, _C[10][1])
             _C[20][1] = _C[10][1]
@@ -98860,7 +98883,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
             Description = "Server không có hang mở được thì tự đổi server để tìm (cần bật Auto Lair)",
             Default = false,
             Flag = "AutoLairHop",
-            Callback = EnvCheck_pookie_hop_data_lair_hop_2780,
+            Callback = EnvCheck_kasumi_hop_data_lair_hop_2780,
         }
         _C[5][1] = 324398997
         _R[13], _R[14] = _R[11](324398997, "Toggle", _C[16][1])
@@ -100032,12 +100055,12 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
 
                         _cap37.MoonBound = true
                         local RunService = game:GetService("RunService")
-                        RunService:BindToRenderStep("PookieMoon", Enum.RenderPriority.Camera.Value + 1, function()
+                        RunService:BindToRenderStep("KasumiMoon", Enum.RenderPriority.Camera.Value + 1, function()
                             local F = _cap37
                             local n = RunService
                             if tick()>F.MoonUntil then
                                 F.MoonBound=nil
-                                n:UnbindFromRenderStep("PookieMoon")
+                                n:UnbindFromRenderStep("KasumiMoon")
                                 return
                             end
 
@@ -103211,7 +103234,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1].Callback = _C[10][1]
         _R[118]:Button(_C[5][1])
         _C[5][1] = { Name = "Reset Config", Desc = "Xóa toàn bộ cài đặt đã lưu trước đó" }
-        _C[10][1] = EnvCheck_PookieHub_save2_10006(_R[49], _R[227])
+        _C[10][1] = EnvCheck_KasumiHub_save2_10006(_R[49], _R[227])
         _C[5][1].Callback = _C[10][1]
         _R[118]:Button(_C[5][1])
         _R[118]:Section("Teleports & Misc")
@@ -103638,7 +103661,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _R[185].v639 = _R[13]
         _C[5][1] = _R[185].Textbox3
         _C[5][1](_R[118], _R[185].v639)
-        _C[69][1] = Http_Pookie_Hub_6707({ _R[48] })
+        _C[69][1] = Http_Kasumi_Hub_6707({ _R[48] })
         _C[81][1] = Helper_Blox_Fruit_16181(_R[63], _C[69])
         _R[185].fn123 = fn123(_R[184])
         _R[92] = Crypto_Data_4226(_R[46], _R[63], _R[185], _C[69])
@@ -103919,7 +103942,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1] = { Title = "Script Đã Tải Xong" }
         _C[10][1] = _R[227]("Thank For Used Pookie Hub")
         _C[5][1].Text = _C[10][1]
-        _C[5][1].Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420"
+        _C[5][1].Image = "rbxassetid://120746549341870"
         _C[10][1] = 5
         _C[5][1].Duration = _C[10][1]
         _C[12][1](_R[13], _C[5][1])
@@ -103931,14 +103954,14 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
     end
 end
 
-Crypto_Pookie_Hub_Script_is_alr_1799 = function(up1, up2)
+Crypto_Kasumi_Hub_Script_is_alr_1799 = function(up1, up2)
     return function(arg1)
         local r2
         local r4, r5 = up1(bit32.bxor(arg1, 328879200))
         local r3 = r4
         if r5 then
-            if getgenv().PookieHubRunning ~= true then
-                if getgenv().PookieHubRunning ~= game.JobId then
+            if getgenv().KasumiHubRunning ~= true then
+                if getgenv().KasumiHubRunning ~= game.JobId then
                     r2 = up2(bit32.bxor(r3, 187662614))
                     return
                 end
@@ -110833,7 +110856,7 @@ Http_realkidhub_realkid_refs_8162 = function(up1, up2)
     end
 end
 
-Crypto_pookie_hop_data_visited_3518 = function(cell1, cell2, up3, cell4, up5)
+Crypto_kasumi_hop_data_visited_3518 = function(cell1, cell2, up3, cell4, up5)
     return function()
         local _tfor_fn, _tfor_st, _tfor_var = {}, {}, {}
         local u9
@@ -110862,7 +110885,7 @@ Crypto_pookie_hop_data_visited_3518 = function(cell1, cell2, up3, cell4, up5)
                         cell1[1][r5] = nil
                     end
 
-                    r3 = up3("pookie_hop_data/visited.json")
+                    r3 = up3("kasumi_hop_data/visited.json")
                     cell4[1] = r3
                     r3 = cell4[1]
                     r4 = game.JobId
@@ -111014,10 +111037,10 @@ Helper_CoreGui_9248 = function(up1)
     end
 end
 
-Loader_pookie_hop_data_lair_hop_15374 = function(cell1, up2, up3)
+Loader_kasumi_hop_data_lair_hop_15374 = function(cell1, up2, up3)
     return function(arg1, arg2)
         if not cell1[1] then
-            pcall(delfile, "pookie_hop_data/lair_hop.json")
+            pcall(delfile, "kasumi_hop_data/lair_hop.json")
         end
 
         up2:Disconnect()
@@ -111066,7 +111089,7 @@ Crypto_HttpService_9935 = function(up1)
             end
         end
 
-        local r1 = r7("pookie_hop_data/lair_hop.json")
+        local r1 = r7("kasumi_hop_data/lair_hop.json")
         local r2 = type(r1.at)
         u3 = "number"
         u5 = r2 ~= u3
@@ -111081,7 +111104,7 @@ Crypto_HttpService_9935 = function(up1)
             return 500999792, true
         end
 
-        u3 = getgenv().PookieLairScan
+        u3 = getgenv().KasumiLairScan
         u4 = game.JobId
         if u3 == u4 then
             return 500999792, false
@@ -111089,18 +111112,18 @@ Crypto_HttpService_9935 = function(up1)
 
         r2 = getgenv()
         u4 = game.JobId
-        r2.PookieLairScan = u4
+        r2.KasumiLairScan = u4
         if r1.stop then
             r2 = getgenv()
             u4 = game.JobId
-            r2.PookieLairStop = u4
+            r2.KasumiLairStop = u4
             u3 = delfile
-            pcall(u3, "pookie_hop_data/lair_hop.json")
+            pcall(u3, "kasumi_hop_data/lair_hop.json")
             return 500999792, true
         end
 
         r2 = getgenv()
-        if r2.PookieFromQueue then
+        if r2.KasumiFromQueue then
             up1()
         end
 
@@ -111111,7 +111134,7 @@ Crypto_HttpService_9935 = function(up1)
         end
         local r10 = r1("ScreenGui")
         _C12[1] = false
-        r10.Name = "PookieLairScan"
+        r10.Name = "KasumiLairScan"
         r10.ResetOnSpawn = false
         r10.DisplayOrder = 1000
         local textButton = Instance.new("TextButton")
@@ -111141,7 +111164,7 @@ Crypto_HttpService_9935 = function(up1)
             pcall(function()
                 local r3 = _cap2
                 local r2 = r3.JSONEncode
-                writefile("pookie_hop_data/lair_hop.json", r2(r3, { at = os.time(), stop = true }))
+                writefile("kasumi_hop_data/lair_hop.json", r2(r3, { at = os.time(), stop = true }))
             end)
         end)
 
@@ -111242,7 +111265,7 @@ Crypto_HttpService_9935 = function(up1)
         _C14[1] = nil
         _C16[1] = nil
         _C17[1] = nil
-        local r18 = Crypto_pookie_hop_data_visited_3518(_C16, _C14, r7, _C17, r31)
+        local r18 = Crypto_kasumi_hop_data_visited_3518(_C16, _C14, r7, _C17, r31)
         u19 = nil
         u20 = nil
         local r33 = game:GetService("TeleportService").TeleportInitFailed
@@ -111253,7 +111276,7 @@ Crypto_HttpService_9935 = function(up1)
 
         u22 = bit32.bxor(119191969, bit32.bor(926712896 + 3573072827, 0))
         r32 = r32(r33, r34)
-        r2 = Loader_pookie_hop_data_lair_hop_15374(_C12, r32, r10)
+        r2 = Loader_kasumi_hop_data_lair_hop_15374(_C12, r32, r10)
         task.spawn(function()
             local r7 = game:GetService("ReplicatedStorage"):WaitForChild("__ServerBrowser", 60)
             _C14[1] = r7
@@ -111321,14 +111344,14 @@ Crypto_HttpService_9935 = function(up1)
                 u20 = false
                 _C17[1][r23] = os.time()
                 pcall(function()
-                    if not isfolder("pookie_hop_data") then
-                        makefolder("pookie_hop_data")
+                    if not isfolder("kasumi_hop_data") then
+                        makefolder("kasumi_hop_data")
                     end
 
-                    writefile("pookie_hop_data/visited.json", HttpService:JSONEncode(_C17[1]))
+                    writefile("kasumi_hop_data/visited.json", HttpService:JSONEncode(_C17[1]))
                     local r4 = HttpService
                     local r3 = r4.JSONEncode
-                    writefile("pookie_hop_data/lair_hop.json", r3(r4, { at = os.time(), count = r9 }))
+                    writefile("kasumi_hop_data/lair_hop.json", r3(r4, { at = os.time(), count = r9 }))
                 end)
 
                 local _cap1 = r23
@@ -111357,7 +111380,7 @@ Crypto_HttpService_9935 = function(up1)
             elseif _pc5 == 22900154 then
                 r1 = getgenv()
                 r23 = game.JobId
-                r1.PookieLairStop = r23
+                r1.KasumiLairStop = r23
                 return 500999792, r2(460841038, true)
             elseif _pc5 == 22900160 then
                 r27 = os.clock()
@@ -111377,7 +111400,7 @@ Crypto_HttpService_9935 = function(up1)
                     if _C12[1] then
                         r1 = getgenv()
                         r23 = game.JobId
-                        r1.PookieLairStop = r23
+                        r1.KasumiLairStop = r23
                     end
 
                     return 500999792, r2(460841038, true)
@@ -112491,7 +112514,7 @@ fn_8515 = function(cell1, up2, up3, cell4)
     end
 end
 
-Loader_Pookie_UI_Save_scale_fai_9395 = function(up1, up2, cell3, cell4, cell5, cell6)
+Loader_Kasumi_UI_Save_scale_fai_9395 = function(up1, up2, cell3, cell4, cell5, cell6)
     return function(arg1, arg2)
         local r2, result, r4, r5, r9
         if arg2 then
@@ -112518,8 +112541,8 @@ Loader_Pookie_UI_Save_scale_fai_9395 = function(up1, up2, cell3, cell4, cell5, c
             end
 
             r2, result = pcall(function()
-                if isfolder and makefolder and not (isfolder("PookieUi")) then
-                    makefolder("PookieUi")
+                if isfolder and makefolder and not (isfolder("KasumiUi")) then
+                    makefolder("KasumiUi")
                 end
 
                 writefile(cell6[1], tostring(cell5[1]))
@@ -112529,7 +112552,7 @@ Loader_Pookie_UI_Save_scale_fai_9395 = function(up1, up2, cell3, cell4, cell5, c
                 return
             end
 
-            warn("[Pookie UI] Save scale failed", result)
+            warn("[Kasumi UI] Save scale failed", result)
             return
         else
             return
@@ -112730,7 +112753,7 @@ Crypto_TextButton_9820 = function(cell1, up2, up3, up4, cell5, cell6, cell7, cel
     end
 end
 
-Loader_Pookie_Hub_giao_di_n_6284 = function(up1)
+Loader_Kasumi_Hub_giao_di_n_6284 = function(up1)
     return function()
         local _pcall = pcall
         local r13 = up1[1]
@@ -112753,7 +112776,7 @@ Loader_Fn_10498 = function(up1, up2)
             r2(0.1)
             while 0 < #up2 do
                 r2 = table.remove(up2, 1)
-                r4 = Loader_Pookie_Hub_giao_di_n_6284(r2)
+                r4 = Loader_Kasumi_Hub_giao_di_n_6284(r2)
                 task.spawn(r4)
             end
         end
@@ -113002,8 +113025,8 @@ Destroy_5 = function(up1, cell2, cell3, up4, up5, up6)
 
             up4()
             up5:Destroy()
-            if up6.__pookieHub == up1 then
-                up6.__pookieHub = nil
+            if up6.__kasumiHub == up1 then
+                up6.__kasumiHub = nil
                 return
             end
 
@@ -113682,7 +113705,7 @@ AddParagraph_2 = function(up1, cell2, cell3, cell4, cell5, cell6)
         local r19 = r3
         local r18 = r19.SetAttribute
         local r21 = arg2.Text or ""
-        r18(r19, "PookieParagraphText", r21)
+        r18(r19, "KasumiParagraphText", r21)
         local r5 = 8
         cell2[1](r3, 12, r5, 12, 8)
         u6 = 4
@@ -115174,7 +115197,7 @@ CreateWindow = function(__up)
         local r7, r8, r39, r43, r58, r115
         local r1 = 451827151
         arg2 = arg2 or {}
-        local r21 = arg2.Name or "pookieHub"
+        local r21 = arg2.Name or "kasumiHub"
         local r22 = arg2.Subtitle or "premium"
         local r3 = __up[1][1].Themes
         local r4 = arg2.Theme or "Violet"
@@ -115222,9 +115245,9 @@ CreateWindow = function(__up)
             r58 = _G
         end
 
-        if r58.__pookieHub then
+        if r58.__kasumiHub then
             pcall(function()
-                r58.__pookieHub:Destroy()
+                r58.__kasumiHub:Destroy()
             end)
         end
 
@@ -115241,7 +115264,7 @@ CreateWindow = function(__up)
         r59.IsMobile = __up[2][1]
         r4 = arg2.Theme or "Violet"
         r59.ThemeName = r4
-        r58.__pookieHub = r59
+        r58.__kasumiHub = r59
         table.insert(__up[1][1].Windows, r59)
         local r60 = function(arg1, arg2)
             local r35 = arg1:Connect(arg2)
@@ -115297,12 +115320,12 @@ CreateWindow = function(__up)
         r8 = __up[2][1] and 0.85 or 1.25
         r5 = __up[2][1]
         if __up[2][1] then
-            r5 = "PookieUi/MobileScale.txt"
+            r5 = "KasumiUi/MobileScale.txt"
             r43 = r5
         elseif r5 then
             r43 = r5
         else
-            r43 = "PookieUi/PCScale.txt"
+            r43 = "KasumiUi/PCScale.txt"
         end
 
         if isfile then
@@ -115553,7 +115576,7 @@ CreateWindow = function(__up)
         __up[6][1](__up[3][1](arg1, {
             Size = UDim2.fromScale(r8, 1),
             BackgroundTransparency = 1,
-            Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
+            Image = "rbxassetid://120746549341870",
             Parent = r3,
         }), 999)
         r5 = {}
@@ -115924,7 +115947,7 @@ CreateWindow = function(__up)
         r12.Size = r7(r21, 1)
         u15 = 1
         r12.BackgroundTransparency = u15
-        r12.Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420"
+        r12.Image = "rbxassetid://120746549341870"
         r12.Parent = r33
         r20 = __up[3][1]("ImageLabel", r12)
         __up[6][1](r20, 999)
@@ -116104,7 +116127,7 @@ CreateWindow = function(__up)
                 r44.Position = UDim2.new(0.5, u112.X.Offset + r66 * r2, 0.5, u112.Y.Offset + r67 * r2)
                 r46.Scale = r22
             end
-        end, Loader_Pookie_UI_Save_scale_fai_9395(r59, r46, _C111, __up[2], _C68, { r43 }))
+        end, Loader_Kasumi_UI_Save_scale_fai_9395(r59, r46, _C111, __up[2], _C68, { r43 }))
 
         _C113[1] = fn_14629({ __up[3], _C53, __up[5], __up[6], __up[7], { r63 }, { r62 }, __up[2], __up[11], __up[9], __up[16], __up[14], __up[1], __up[17], __up[12], _C113, { r59 }, __up[18], { r46 }, { r60 }, __up[15], __up[19] })
         r59.AddTab = AddTab({ __up[17], { r59 }, __up[3], __up[5], { r50 }, __up[6], __up[20], __up[11], { r52 }, { r63 }, __up[12], __up[2], { _C113[1] }, __up[9], __up[14] })
@@ -116636,15 +116659,15 @@ Main = function(...)
         ["https://cdnrealkidhub.pages.dev/UINIU.LUA"] = EnvCheck_Players_13475,
         ["https://raw.githubusercontent.com/tlredz/Library/refs/heads/main/redz-V5-remake/main.luau"] = Crypto_rbxassetid_10709752996_4173,
     }
-    u8 = "local url = %q\ngetgenv().PookieFromQueue = true\nfor i = 1, 6 do\n\tlocal ok, src = pcall(function()\n\t\treturn game:HttpGet(i %% 2 == 1 and url .. \"#v=\" .. os.time() or url)\n\tend)\n\tlocal fn = ok and type(src) == \"string\" and #src > 0 and loadstring(src)\n\tif fn then\n\t\tlocal done, err = pcall(fn)\n\t\tif done then\n\t\t\treturn\n\t\telseif getgenv().PookieHubRunning == game.JobId or getgenv().PookieLairScan == game.JobId then\n\t\t\terror(err, 0)\n\t\tend\n\t\twarn(\"[PookieHub] Loader loi, thu lai: \" .. tostring(err))\n\tend\n\ttask.wait(math.min(i, 3))\nend\nwarn(\"[PookieHub] Khong tu chay lai: khong tai duoc script tu link.\")"
-    u7 = string.format(u8, "https://api.luarmor.net/files/v4/loaders/7b139e3645909022d5b7a70becacc39e.lua")
+    u8 = "local url = %q\ngetgenv().KasumiFromQueue = true\nfor i = 1, 6 do\n\tlocal ok, src = pcall(function()\n\t\treturn game:HttpGet(i %% 2 == 1 and url .. \"#v=\" .. os.time() or url)\n\tend)\n\tlocal fn = ok and type(src) == \"string\" and #src > 0 and loadstring(src)\n\tif fn then\n\t\tlocal done, err = pcall(fn)\n\t\tif done then\n\t\t\treturn\n\t\telseif getgenv().KasumiHubRunning == game.JobId or getgenv().KasumiLairScan == game.JobId then\n\t\t\terror(err, 0)\n\t\tend\n\t\twarn(\"[PookieHub] Loader loi, thu lai: \" .. tostring(err))\n\tend\n\ttask.wait(math.min(i, 3))\nend\nwarn(\"[PookieHub] Khong tu chay lai: khong tai duoc script tu link.\")"
+    u7 = string.format(u8, "https://raw.githubusercontent.com/pookiehub1092/PookieHub/refs/heads/main/PookieHub.lua")
     u8 = Crypto_fluxus_15492(u7)
     u9 = Http_realkidhub_realkid_refs_8162(u11, u7)
     u10 = Crypto_HttpService_9935(u8)
     _C13[1] = bit32.bxor(r3, 1296004694)
     u16 = AntiDebug_Players_1165({ u9 }, { u8 }, _C13)
     _C13[1] = bit32.bxor(_C13[1], bit32.bxor(arg3, 1884071684))
-    Crypto_Pookie_Hub_Script_is_alr_1799(u10, u16)(237761312)
+    Crypto_Kasumi_Hub_Script_is_alr_1799(u10, u16)(237761312)
 end
 
 return Main(...)
