@@ -3154,7 +3154,7 @@ Helper_H_Th_ng_Draco_1209 = function(up1, up2, up3)
             up2:Notify({
                 Title = "Hệ Thống Draco",
                 Text = up3("Đang up Draco, lưu ý KHÔNG tắt chức năng up tộc Rồng!"),
-                Image = "rbxassetid://118607653764556",
+                Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
                 Duration = 5,
             })
             return
@@ -5600,7 +5600,7 @@ Loader_SoulGuitar_1693 = function(up1, cell2, cell3, cell4)
                                                 r6(cell2[1], {
                                                     Title = "THÀNH CÔNG",
                                                     Text = cell3[1]("Chúc Mừng! Bạn Đã Sở Hữu Soul Guitar."),
-                                                    Image = "rbxassetid://118607653764556",
+                                                    Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
                                                     Duration = 5,
                                                 })
                                             else
@@ -5608,7 +5608,7 @@ Loader_SoulGuitar_1693 = function(up1, cell2, cell3, cell4)
                                                 r6 = {
                                                     Title = "THẤT BẠI",
                                                     Text = cell3[1]("Chưa Đủ Nguyên Liệu (Bones, Ecto, Dark Frag, Frags)!"),
-                                                    Image = "rbxassetid://118607653764556",
+                                                    Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
                                                     Duration = 7,
                                                 }
                                                 r4(cell2[1], r6)
@@ -24307,7 +24307,7 @@ EnvCheck_Fn_8302 = function(cell1, arg1, cell3, cell4)
                     cell3[1]:Notify({
                         Title = "Redeem Hoàn Tất!",
                         Text = cell4[1]("Đã thử nhập toàn bộ code trong danh sách."),
-                        Image = "rbxassetid://118607653764556",
+                        Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
                         Duration = 5,
                     })
                 end)
@@ -24328,7 +24328,7 @@ Loader_Fn_5449 = function(cell1, cell2, cell3)
             cell1[1]:Notify({
                 Title = "Bắt Đầu Nhập Code",
                 Text = cell2[1]("Vui lòng không tắt Hub. Đang cày code..."),
-                Image = "rbxassetid://118607653764556",
+                Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
                 Duration = 3,
             })
         end)
@@ -46111,7 +46111,7 @@ Crypto_CollectionService_10945 = function(cell1, cell2, cell3, cell4)
                     r2 = { Title = "Pookie Hub" }
                     r7 = cell4[1]("Đang hop server tìm berry")
                     r2.Text = r7
-                    r2.Image = "rbxassetid://118607653764556"
+                    r2.Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420"
                     r2.Duration = 5
                     r4(r5, r2)
                     r2 = task.wait
@@ -74720,7 +74720,7 @@ Crypto_HumanoidRootPart_3620 = function(cell1, up2, cell3, cell4)
                                             r10 = { Title = "Auto Dojo" }
                                             r12 = cell4[1]("Bắt đầu farm nhiệm vụ đai: " .. r9)
                                             r10.Text = r12
-                                            r10.Image = "rbxassetid://118607653764556"
+                                            r10.Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420"
                                             r10.Duration = 5
                                             r7(r8, r10)
                                             r7 = 3838558876 - 397342577
@@ -74733,7 +74733,7 @@ Crypto_HumanoidRootPart_3620 = function(cell1, up2, cell3, cell4)
                                             r7(r8, {
                                                 Title = "Auto Dojo",
                                                 Text = cell4[1]("Đã hoàn thành đai " .. r9 .. "! Đang lấy đai mới..."),
-                                                Image = "rbxassetid://118607653764556",
+                                                Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
                                                 Duration = 5,
                                             })
                                             r11 = replicated.Modules.Net:FindFirstChild("RF/InteractDragonQuest")
@@ -74763,7 +74763,7 @@ Crypto_HumanoidRootPart_3620 = function(cell1, up2, cell3, cell4)
                                             r10 = {
                                                 Title = "Thông Báo Quan Trọng",
                                                 Text = cell4[1]("Đai " .. r9 .. " không hỗ trợ tự động. Anh em tự làm tay nhé!"),
-                                                Image = "rbxassetid://118607653764556",
+                                                Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
                                                 Duration = 10,
                                             }
                                             r7(r8, r10)
@@ -103919,7 +103919,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1] = { Title = "Script Đã Tải Xong" }
         _C[10][1] = _R[227]("Thank For Used Pookie Hub")
         _C[5][1].Text = _C[10][1]
-        _C[5][1].Image = "rbxassetid://118607653764556"
+        _C[5][1].Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420"
         _C[10][1] = 5
         _C[5][1].Duration = _C[10][1]
         _C[12][1](_R[13], _C[5][1])
@@ -115553,7 +115553,7 @@ CreateWindow = function(__up)
         __up[6][1](__up[3][1](arg1, {
             Size = UDim2.fromScale(r8, 1),
             BackgroundTransparency = 1,
-            Image = "rbxassetid://118607653764556",
+            Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420",
             Parent = r3,
         }), 999)
         r5 = {}
@@ -115924,7 +115924,7 @@ CreateWindow = function(__up)
         r12.Size = r7(r21, 1)
         u15 = 1
         r12.BackgroundTransparency = u15
-        r12.Image = "rbxassetid://118607653764556"
+        r12.Image = "rbxthumb://type=Asset&id=118607653764556&w=420&h=420"
         r12.Parent = r33
         r20 = __up[3][1]("ImageLabel", r12)
         __up[6][1](r20, 999)
